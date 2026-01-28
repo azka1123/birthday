@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday - Cinematic Letter</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb6d9, #ffd1ec, #f3c4ff);
+    background-size: 400% 400%;
+    animation: bg 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+}
+
+@keyframes bg {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* ===== OPENING SCREEN ===== */
+#letterScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ffe6f2, #ffd1ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    flex-direction: column;
+}
+
+.toText {
+    font-size: 26px;
+    color: #ff3f9f;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    text-shadow: 0 0 10px #ffb6d9;
+}
+
+@keyframes fadeIn { to {opacity: 1;} }
+
+.envelope {
+    width: 260px;
+    height: 180px;
+    background: #ff9acb;
+    position: relative;
+    border-radius: 10px;
+    box-shadow: 0 15px 40px rgba(255,105,180,0.5);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ffc1e3;
+    clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+    top: 0;
+    left: 0;
+    transform-origin: top;
+    transition: transform 1s;
+}
+
+.opened .envelope::before {
+    transform: rotateX(180deg);
+}
+
+.paper {
+    position: absolute;
+    width: 220px;
+    height: 140px;
+    background: #fffafc;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 6px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    color: #ff3f9f;
+    font-size: 16px;
+    transition: top 1.2s ease;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.opened .paper { top: 20px; }
+
+.openHint {
+    margin-top: 25px;
+    color: #ff3f9f;
+    font-size: 18px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink { 50% {opacity: 0.3;} }
+
+/* ===== MAIN CONTENT ===== */
+#mainContent { display: none; }
+
+/* ===== CARD ===== */
+.card {
+    background: rgba(255,240,250,0.95);
+    padding: 22px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(255,105,180,0.45);
+    width: 90%;
+    max-width: 380px;
+    z-index: 10;
+    animation: pop 1.5s ease;
+}
+
+@keyframes pop {
+    from {transform: scale(0); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+h1 {
+    color: #ff3f9f;
+    font-size: 30px;
+    text-shadow: 0 0 5px #ff9acb, 0 0 10px #ffb6d9, 0 0 20px #ffc1e3;
+}
+
+h2 { color: #c77dff; margin: 5px 0 10px; }
+
+#pesan {
+    color: #666;
+    font-size: 16px;
+    min-height: 60px;
+}
+
+/* ===== FOTO 2 BUAH ===== */
+.photo-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.photo-frame {
+    width: 48%;
+    height: 220px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 6px solid #ff9acb;
+    box-shadow: 0 0 15px #ffb6d9;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BUTTON */
+button {
+    margin-top: 10px;
+    padding: 10px 26px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ff77aa, #ffb6d9);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* EFFECTS */
+.heart, .petal, .sticker {
+    position: absolute;
+    top: -50px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {transform: translateY(110vh); opacity: 0;}
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: explode 1s forwards;
+}
+
+@keyframes explode {
+    to {transform: translate(var(--x), var(--y)); opacity:0;}
+}
+
+.flower {
+    position: absolute;
+    font-size: 26px;
+    animation: bloom 2.5s ease forwards;
+}
+
+@keyframes bloom {
+    0% {transform: scale(0); opacity: 0;}
+    50% {transform: scale(1.2); opacity: 1;}
+    100% {transform: scale(0.8); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div id="letterScreen">
+    <div class="toText">To: YOU :b</div>
+    <div class="envelope" onclick="openLetter()">
+        <div class="paper" id="paper" onclick="paperSurprise(event)">
+            <div>
+                Untuk seseorang yang sering main sama aku✨  
+                <br><br>
+                 Hope your special day brings you all that your heart truly desires! Happy birthday!   
+                <br><br>
+                (Klik lagi untuk lanjut 💌)
+            </div>
+        </div>
+    </div>
+    <div class="openHint">Klik amplop untuk membuka 💌</div>
+</div>
+
+<!-- MAIN -->
+<div id="mainContent">
+    <h1>
+<audio autoplay loop>
+    <source control src="audio1.mp3" type="audio/mp3"/>
+</audio>
+
+<div class="card">
+    <h1>🎂 Happy Birthday 🎂</h1>
+    <h2>MELLY</h2>
+
+    <!-- 2 FOTO -->
+    <div class="photo-row">
+        <div class="photo-frame"><img src="foto.jpeg"></div>
+        <div class="photo-frame"><img src="foto2.jpeg"></div>
+    </div>
+
+    <p id="pesan">
+        Wishing you a wonderful day with good health and happiness forever. Happy birthday! ✨
+    </p>
+
+    <button onclick="showSurprise()">🎁 Surprise</button>
+</div>
+</div>
+
+<script>
+let opened = false;
+let paperOpened = false;
+
+function openLetter() {
+    if (!opened) {
+        opened = true;
+        document.getElementById("letterScreen").classList.add("opened");
+    }
+}
+
+function paperSurprise(e) {
+    e.stopPropagation();
+    if (paperOpened) {
+        document.getElementById("letterScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "flex";
+    }
+    paperOpened = true;
+}
+
+// ===== EFEK JATUH =====
+function createHeart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (15 + Math.random()*20) + "px";
+    h.style.animationDuration = (5 + Math.random()*4) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 9000);
+}
+
+function createPetal() {
+    const petals = ["🌸","🌺","🌼"];
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.innerHTML = petals[Math.floor(Math.random()*petals.length)];
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = (7 + Math.random()*5) + "s";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 12000);
+}
+
+function createSticker() {
+    const stickers = ["🐱","🎀","💖","✨","🌸","🍓","🧸","🎂"];
+    const s = document.createElement("div");
+    s.className = "sticker";
+    s.innerHTML = stickers[Math.floor(Math.random()*stickers.length)];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.fontSize = (18 + Math.random()*22) + "px";
+    s.style.animationDuration = (6 + Math.random()*5) + "s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 11000);
+}
+
+setInterval(createHeart, 600);
+setInterval(createPetal, 700);
+setInterval(createSticker, 900);
+
+// ===== FIREWORK =====
+function createFirework(x, y) {
+    for (let i = 0; i < 25; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.style.left = x + "px";
+        p.style.top = y + "px";
+
+        const angle = Math.random() * 2 * Math.PI;
+        const dist = Math.random() * 120;
+
+        p.style.setProperty("--x", Math.cos(angle)*dist + "px");
+        p.style.setProperty("--y", Math.sin(angle)*dist + "px");
+        p.style.background = "#ff77aa";
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1000);
+    }
+}
+
+function createFlower(x, y) {
+    const flowers = ["🌸","🌼","🌷","🌺"];
+    const f = document.createElement("div");
+    f.className = "flower";
+    f.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+    f.style.left = x + "px";
+    f.style.top = y + "px";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 2500);
+}
+
+document.addEventListener("click", (e) => {
+    createFirework(e.clientX, e.clientY);
+    createFlower(e.clientX, e.clientY);
+});
+
+function showSurprise() {
+    document.getElementById("pesan").innerHTML =
+        "makasih udah mau main sama aku,happy birthday ya✨";
+
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 3;
+
+    createFirework(cx, cy);
+    createFlower(cx, cy);
+}
+</script>
+
+</body>
+</html>
